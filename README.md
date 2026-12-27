@@ -1,12 +1,19 @@
 # Mímica AI
 
-Laboratorio local para recopilar ejemplos de movimiento y reconocer acciones temporales con visión artificial. El proyecto separa captura, extracción de features, dataset, entrenamiento, inferencia y presentación para que el baseline pueda evolucionar a un modelo MLP o 1D CNN sin rehacer la aplicación.
+Laboratorio de visión computacional y aprendizaje automático para reconocer secuencias de movimiento. Permite recolectar ejemplos etiquetados, extraer características corporales y temporales, entrenar clasificadores y analizar el comportamiento del modelo desde el navegador.
 
-> Mímica AI no intenta comprender el movimiento humano en general. Reconoce únicamente las acciones para las que se hayan recolectado ejemplos y puede abstenerse como `unknown` cuando la señal es ambigua.
+## Valor técnico
 
-## Demo reproducible
+- Pipeline de captura, extracción de características, entrenamiento e inferencia desacoplados.
+- Clasificación temporal por prototipos y comparación experimental con MLP.
+- División estratificada y reproducible de datasets; métricas y matriz de confusión.
+- Procesamiento de landmarks con MediaPipe en Web Workers y control de confianza.
 
-La primera ejecución carga un dataset sintético local con cinco acciones y arranca sin cámara:
+**Stack:** TypeScript, MediaPipe Tasks Vision, Vite, Canvas 2D y Vitest.
+
+## Evaluación reproducible
+
+La primera ejecución carga un dataset sintético local con cinco acciones predefinidas:
 
 - `Saludar` (`wave`)
 - `Saltar` (`jump`)
@@ -14,7 +21,7 @@ La primera ejecución carga un dataset sintético local con cinco acciones y arr
 - `Círculo` (`circle`)
 - `Aplaudir` (`clap`)
 
-Pulsa **Iniciar replay** para probar el clasificador temporal con fixtures de landmarks. El replay sirve para demos, tests y desarrollo cuando no hay hardware o permiso de cámara. Los números de métricas se calculan sobre los ejemplos del fixture mediante un split reproducible; no son métricas inventadas.
+Pulsa **Iniciar replay** para probar el clasificador temporal con fixtures de landmarks. El replay permite repetir secuencias controladas para comparar el comportamiento del clasificador en demos, pruebas y desarrollo. Las métricas se calculan sobre ejemplos del fixture mediante un split reproducible.
 
 ## Instalación
 
@@ -45,7 +52,7 @@ public/models/pose_landmarker_lite.task
 public/models/hand_landmarker.task
 ```
 
-Si no están presentes, intenta cargar los modelos oficiales desde las URLs documentadas en `src/core/config.ts`. Ese paso descarga modelos/WASM, no video ni landmarks. Para un despliegue completamente offline, coloca los assets en `public/models` y cambia las rutas si es necesario. El modo replay sigue funcionando aunque no exista conexión o modelo.
+Si no están presentes, intenta cargar los modelos oficiales desde las URLs documentadas en `src/core/config.ts`. Ese paso descarga modelos/WASM, no video ni landmarks. Para un despliegue completamente offline, coloca los assets en `public/models` y cambia las rutas si es necesario. Los fixtures del modo replay son independientes de los modelos de captura.
 
 Durante el arranque se muestran estados explícitos de permiso, carga, calibración, pérdida de tracking, pausa y error. La calibración se completa después de varios frames con el torso visible; si la confianza cae, la UI entra en `degradedTracking` y no presenta la predicción como segura.
 
